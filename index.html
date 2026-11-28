@@ -14,7 +14,7 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#090e19;border-top:1px 
 @media(max-width:600px){.row{grid-template-columns:1fr}}
 </style></head>
 <body>
-<header><div class="brand"><div class="logo">GJ</div><div><h1>GJ AI OFFICE</h1><p>V3 · Production Engine · Offline Template</p></div></div></header>
+<header><div class="brand"><div class="logo">GJ</div><div><h1>GJ AI OFFICE</h1><p>V4 · Workflow Engine · Offline Template</p></div></div></header>
 <main>
 <section id="factory"><div class="eyebrow">PRODUCTION OPERATIONS</div><h2>Production Engine</h2><p>Brief diolah menjadi paket kerja per-scene. Draft dibuat dari template lokal, bukan AI generatif, bukan riset otomatis.</p>
 <div class="card"><span class="tag">Local template</span> <span class="tag">No API key</span> <span class="tag">Save / export</span>
@@ -27,10 +27,10 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#090e19;border-top:1px 
 <div id="packCard" class="card hidden"><div class="eyebrow">PRODUCTION PACK</div><div class="tabs" id="tabs"></div><div class="output" id="out"></div><div class="actions"><button onclick="copySection()">Salin bagian</button><button onclick="save()">Simpan paket</button><button onclick="download()">Unduh TXT</button></div></div>
 </section>
 <section id="archive" class="hidden"><div class="eyebrow">ARCHIVE</div><h2>Paket tersimpan</h2><div id="list"></div></section>
-<section id="workflow" class="hidden"><div class="eyebrow">DEPARTMENT WORKFLOW</div><h2>Production roles</h2><p>Daftar peran sebagai panduan; belum ada agen otomatis yang menjalankan pekerjaan.</p><div class="card" id="roles"></div></section>
+<section id="workflow" class="hidden"><div class="eyebrow">DEPARTMENT WORKFLOW</div><h2>Workflow Engine</h2><p>Workflow membagi paket produksi menjadi tahap kerja. Status tugas ditandai secara manual; ini bukan agen AI otomatis.</p><div class="card"><label>Brief proyek aktif</label><textarea id="workflowBrief" placeholder="Masukkan brief proyek untuk membuat daftar tugas"></textarea><button class="primary" onclick="buildWorkflow()" style="width:100%;margin-top:12px">Susun Alur Kerja</button></div><div id="workflowTasks"></div></section>
 </main><footer><button class="active" onclick="nav('factory',this)">⌂<br>Factory</button><button onclick="nav('archive',this)">▤<br>Archive</button><button onclick="nav('workflow',this)">♙<br>Workflow</button></footer>
 <script>
-let pack={},tab="Executive Brief",archive=JSON.parse(localStorage.getItem("gjv3archive")||"[]");
+let pack={},tab="Executive Brief",archive=JSON.parse(localStorage.getItem("gjv3archive")||"[]"),wf=JSON.parse(localStorage.getItem("gjv4workflow")||"[]");
 const roleNames=["AI Director — urutan kerja dan konsistensi","Trend Research — tema dan angle, verifikasi manual","Audience Analyst — target dan konteks","Strategist — struktur dan format","Scriptwriter — narasi per scene","Storyboard — komposisi dan visual scene","Voice Director — arahan pembacaan","Visual Prompt Designer — prompt visual per scene","Video Producer — kebutuhan produksi","Editor — ritme, transisi, audio","Copywriter — caption dan CTA","QC — pemeriksaan akhir"];
 function generate(){
  let b=document.getElementById("brief").value.trim();if(!b){alert("Isi brief terlebih dahulu.");return}
@@ -60,10 +60,28 @@ function render(){let ks=Object.keys(pack);document.getElementById("tabs").inner
 function setTab(k){tab=k;render()}
 function copySection(){navigator.clipboard?.writeText(pack[tab]||"").then(()=>alert("Bagian disalin."),()=>alert("Salin teks manual."))}
 function save(){archive.unshift({date:new Date().toLocaleString("id-ID"),brief:document.getElementById("brief").value,pack:{...pack}});localStorage.setItem("gjv3archive",JSON.stringify(archive));alert("Paket tersimpan di browser ini.");renderArchive()}
-function download(){let txt=Object.entries(pack).map(([k,v])=>"## "+k+"\n"+v).join("\n\n");let blob=new Blob([txt],{type:"text/plain"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="GJ_Production_Pack_V3.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function download(){let txt=Object.entries(pack).map(([k,v])=>"## "+k+"\n"+v).join("\n\n");let blob=new Blob([txt],{type:"text/plain"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="GJ_Production_Pack_V4.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function renderArchive(){document.getElementById("list").innerHTML=archive.length?archive.map((x,i)=>`<div class="card"><b>${x.brief}</b><p class="small">${x.date}</p><button onclick="openPack(${i})">Buka</button> <button onclick="removePack(${i})">Hapus</button></div>`).join(""):"<p>Belum ada paket tersimpan.</p>"}
 function openPack(i){pack=archive[i].pack;tab=Object.keys(pack)[0];render();document.getElementById("packCard").classList.remove("hidden");nav("factory",document.querySelector("footer button"))}
 function removePack(i){archive.splice(i,1);localStorage.setItem("gjv3archive",JSON.stringify(archive));renderArchive()}
-function nav(id,btn){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll("footer button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");if(id==="archive")renderArchive()}
-document.getElementById("roles").innerHTML=roleNames.map((r,i)=>`${i+1}. ${r}`).join("<br><br>");
+function nav(id,btn){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll("footer button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");if(id==="archive")renderArchive();if(id==="workflow")renderWorkflow()}
+const workflowRoles=[
+ {name:"AI Director",task:"Tetapkan tujuan, angle, batasan, dan kriteria keberhasilan."},
+ {name:"Trend Researcher",task:"Cari referensi dan tren relevan; verifikasi sumber secara manual."},
+ {name:"Market Analyst",task:"Tentukan audiens, konteks, dan asumsi yang perlu diuji."},
+ {name:"Content Strategist",task:"Susun format, pesan inti, dan struktur cerita."},
+ {name:"Scriptwriter",task:"Tulis narasi dan dialog per scene."},
+ {name:"Storyboard Artist",task:"Rencanakan visual, framing, dan urutan scene."},
+ {name:"Visual Prompt Designer",task:"Susun prompt visual konsisten untuk tiap scene."},
+ {name:"Voice Director",task:"Tentukan tempo, tone, jeda, dan artikulasi."},
+ {name:"Video Producer",task:"Susun daftar aset, kebutuhan produksi, dan jadwal."},
+ {name:"Video Editor",task:"Rancang ritme, transisi, subtitle, dan audio."},
+ {name:"Social Media Manager",task:"Siapkan caption, CTA, dan jadwal publikasi."},
+ {name:"Quality Control",task:"Periksa fakta, hak aset, privasi, subtitle, dan kelayakan publikasi."}
+];
+function buildWorkflow(){let b=document.getElementById("workflowBrief").value.trim();if(!b){alert("Masukkan brief proyek terlebih dahulu.");return;}wf=workflowRoles.map((r,i)=>({name:r.name,task:r.task,brief:b,status:"Pending",index:i}));localStorage.setItem("gjv4workflow",JSON.stringify(wf));renderWorkflow();}
+function renderWorkflow(){let el=document.getElementById("workflowTasks");if(!wf.length){el.innerHTML="<p>Belum ada alur kerja. Masukkan brief lalu susun alur kerja.</p>";return;}el.innerHTML=`<div class="card"><b>Proyek:</b><p>${wf[0].brief}</p><p>${wf.filter(x=>x.status==='Completed').length} / ${wf.length} tahap selesai</p><button onclick="clearWorkflow()">Reset alur</button></div>`+wf.map((x,i)=>`<div class="card"><span class="tag">${x.status}</span><h3>${i+1}. ${x.name}</h3><p>${x.task}</p><button onclick="toggleWorkflow(${i})">${x.status==='Completed'?'Tandai Pending':'Tandai Completed'}</button></div>`).join("");}
+function toggleWorkflow(i){wf[i].status=wf[i].status==='Completed'?'Pending':'Completed';localStorage.setItem("gjv4workflow",JSON.stringify(wf));renderWorkflow();}
+function clearWorkflow(){if(confirm("Hapus alur kerja ini?")){wf=[];localStorage.setItem("gjv4workflow",JSON.stringify(wf));renderWorkflow();}}
+renderWorkflow();
 </script></body></html>
