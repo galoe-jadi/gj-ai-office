@@ -1,73 +1,69 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GJ AI OFFICE — Content Factory</title>
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GJ AI OFFICE V3 Production Engine</title>
 <style>
-:root{--bg:#080d18;--panel:#101827;--line:#263247;--gold:#d6bd70;--text:#eef2fa;--muted:#9ca8bc;--green:#68d6a1}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,Arial,sans-serif}
-header{padding:18px 20px;border-bottom:1px solid var(--line);background:#090e19;position:sticky;top:0;z-index:5}
-.brand{display:flex;gap:14px;align-items:center}.logo{border:1px solid var(--gold);border-radius:18px;padding:15px;color:var(--gold);font-weight:800}
-.brand h1{margin:0;font-size:20px}.brand p{margin:4px 0;color:var(--muted)}
-main{max-width:850px;margin:auto;padding:22px 16px 100px}.eyebrow{color:var(--gold);letter-spacing:3px;font-weight:700;font-size:12px}
-h2{font-size:30px;margin:5px 0 8px}p{color:var(--muted);line-height:1.45}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
-label{display:block;font-size:14px;font-weight:650;margin:13px 0 6px}input,textarea,select{width:100%;background:#080f1b;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}
-textarea{min-height:95px;resize:vertical}button{background:#182438;color:var(--text);border:1px solid var(--line);border-radius:13px;padding:12px 15px;font-weight:700;cursor:pointer}button.primary{background:var(--gold);color:#101521;border-color:var(--gold)}button:active{transform:scale(.98)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tabs{display:flex;gap:7px;overflow:auto;margin:14px 0}.tabs button{white-space:nowrap}.tabs button.active{border-color:var(--gold);color:var(--gold)}
-.output{white-space:pre-wrap;line-height:1.55;color:#e7edf8}.output h3{color:var(--gold)}.hidden{display:none}.tag{display:inline-block;border:1px solid var(--line);padding:5px 8px;border-radius:30px;color:var(--muted);font-size:12px;margin-right:5px}
-footer{position:fixed;bottom:0;left:0;right:0;background:#090e19;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 5px;z-index:5}
-footer button{border:0;background:transparent;color:var(--muted);font-size:12px;padding:8px}footer button.active{color:var(--gold)}
-.small{font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-@media(max-width:600px){.row{grid-template-columns:1fr}h2{font-size:26px}}
-</style>
-</head>
+:root{--bg:#080d18;--panel:#101827;--line:#263247;--gold:#d6bd70;--txt:#eef2fa;--muted:#9ca8bc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px system-ui,Arial}
+header{position:sticky;top:0;background:#090e19;border-bottom:1px solid var(--line);padding:15px;z-index:4}.brand{display:flex;gap:12px;align-items:center}.logo{border:1px solid var(--gold);border-radius:17px;padding:14px;color:var(--gold);font-weight:800}.brand h1{font-size:20px;margin:0}.brand p{margin:3px 0;color:var(--muted)}
+main{max-width:900px;margin:auto;padding:18px 14px 100px}.eyebrow{letter-spacing:3px;color:var(--gold);font-size:12px;font-weight:800}h2{font-size:29px;margin:5px 0}p{color:var(--muted);line-height:1.5}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0}
+label{display:block;margin:12px 0 6px;font-weight:700}input,select,textarea{width:100%;background:#080f1b;border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px;font:inherit}textarea{min-height:85px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}button{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#182438;color:var(--txt);font-weight:700}button.primary{background:var(--gold);color:#111521;border-color:var(--gold)}button:active{transform:scale(.98)}
+.tabs{display:flex;overflow:auto;gap:7px;margin:14px 0}.tabs button{white-space:nowrap}.tabs button.active{color:var(--gold);border-color:var(--gold)}
+.output{white-space:pre-wrap;line-height:1.55}.hidden{display:none}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:5px 8px}.small{font-size:12px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#090e19;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px;z-index:4}footer button{background:none;border:0;color:var(--muted);font-size:12px}footer button.active{color:var(--gold)}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+</style></head>
 <body>
-<header><div class="brand"><div class="logo">GJ</div><div><h1>GJ AI OFFICE</h1><p>Content Factory · Offline Template Edition</p></div></div></header>
+<header><div class="brand"><div class="logo">GJ</div><div><h1>GJ AI OFFICE</h1><p>V3 · Production Engine · Offline Template</p></div></div></header>
 <main>
-<section id="home">
-<div class="eyebrow">CONTENT OPERATIONS</div><h2>Content Factory</h2><p>Ubah brief menjadi paket draft konten. Hasil dibuat oleh aturan template lokal—bukan AI generatif atau riset internet otomatis.</p>
-<div class="card"><span class="tag">Draft engine</span><span class="tag">Saved on device</span><span class="tag">No API key</span>
-<label>Brief / topik</label><textarea id="brief" placeholder="Contoh: Kebiasaan orang Indonesia yang lucu, ada pesan moral, tanpa wajah"></textarea>
-<div class="row"><div><label>Platform</label><select id="platform"><option>TikTok</option><option>Instagram Reels</option><option>YouTube Shorts</option><option>Facebook Reels</option></select></div><div><label>Durasi</label><select id="duration"><option>30 detik</option><option>45 detik</option><option>60 detik</option></select></div></div>
-<div class="row"><div><label>Gaya</label><select id="style"><option>Humor + pesan moral</option><option>Edukatif dan ringan</option><option>Inspiratif</option><option>Fakta menarik</option><option>Storytelling</option></select></div><div><label>Format</label><select id="format"><option>Tanpa wajah (faceless)</option><option>Presenter / narator</option><option>Animasi / ilustrasi</option></select></div></div>
+<section id="factory"><div class="eyebrow">PRODUCTION OPERATIONS</div><h2>Production Engine</h2><p>Brief diolah menjadi paket kerja per-scene. Draft dibuat dari template lokal, bukan AI generatif, bukan riset otomatis.</p>
+<div class="card"><span class="tag">Local template</span> <span class="tag">No API key</span> <span class="tag">Save / export</span>
+<label>Brief / topik</label><textarea id="brief" placeholder="Tuliskan ide, tema, atau pesan video"></textarea>
+<div class="row"><div><label>Platform</label><select id="platform"><option>TikTok</option><option>Instagram Reels</option><option>YouTube Shorts</option><option>Facebook Reels</option></select></div><div><label>Durasi</label><select id="duration"><option value="30">30 detik</option><option value="45">45 detik</option><option value="60">60 detik</option></select></div></div>
+<div class="row"><div><label>Gaya</label><select id="style"><option>Humor + pesan moral</option><option>Edukatif ringan</option><option>Storytelling</option><option>Inspiratif</option><option>Fakta menarik</option></select></div><div><label>Format visual</label><select id="visual"><option>Faceless — objek dan lingkungan</option><option>Animasi / ilustrasi</option><option>Presenter / narator</option><option>Footage suasana</option></select></div></div>
 <label>Target penonton</label><input id="audience" value="Penonton umum Indonesia">
-<button class="primary" style="width:100%;margin-top:16px" onclick="makePack()">Bentuk Paket Konten</button></div>
-<div id="result" class="card hidden"><div class="eyebrow">CONTENT PACK</div><div class="tabs" id="tabs"></div><div id="panel" class="output"></div><div class="actions"><button onclick="copyCurrent()">Salin bagian ini</button><button onclick="savePack()">Simpan paket</button><button onclick="downloadPack()">Unduh TXT</button></div></div>
+<label>Pesan / CTA khusus (opsional)</label><input id="message" placeholder="Misalnya: ajak penonton berbagi pengalaman">
+<button class="primary" style="width:100%;margin-top:15px" onclick="generate()">Buat Paket Produksi</button></div>
+<div id="packCard" class="card hidden"><div class="eyebrow">PRODUCTION PACK</div><div class="tabs" id="tabs"></div><div class="output" id="out"></div><div class="actions"><button onclick="copySection()">Salin bagian</button><button onclick="save()">Simpan paket</button><button onclick="download()">Unduh TXT</button></div></div>
 </section>
-<section id="saved" class="hidden"><div class="eyebrow">ARCHIVE</div><h2>Paket tersimpan</h2><div id="savedList"></div></section>
-<section id="team" class="hidden"><div class="eyebrow">TEAM WORKFLOW</div><h2>Alur departemen</h2><p>Peran ini merupakan simulasi pembagian pekerjaan; belum ada agen AI yang menjalankan tugas secara otomatis.</p><div class="card" id="teamList"></div></section>
-</main>
-<footer><button class="active" onclick="nav('home',this)">⌂<br>Factory</button><button onclick="nav('saved',this)">▤<br>Archive</button><button onclick="nav('team',this)">♙<br>Workflow</button></footer>
+<section id="archive" class="hidden"><div class="eyebrow">ARCHIVE</div><h2>Paket tersimpan</h2><div id="list"></div></section>
+<section id="workflow" class="hidden"><div class="eyebrow">DEPARTMENT WORKFLOW</div><h2>Production roles</h2><p>Daftar peran sebagai panduan; belum ada agen otomatis yang menjalankan pekerjaan.</p><div class="card" id="roles"></div></section>
+</main><footer><button class="active" onclick="nav('factory',this)">⌂<br>Factory</button><button onclick="nav('archive',this)">▤<br>Archive</button><button onclick="nav('workflow',this)">♙<br>Workflow</button></footer>
 <script>
-const roles=["Trend Researcher — cari tema dan angle (manual)","Market Analyst — tentukan penonton dan kebutuhan","Content Strategist — pilih format dan struktur","Idea Creator — variasikan ide dan premis","Scriptwriter — susun narasi dan dialog","Storyboard Artist — rancang visual per adegan","Copywriter — caption, judul, CTA","Video Producer — rencana produksi","Video Editor — panduan ritme dan transisi","Graphic Designer — visual pendukung","Social Media Manager — jadwal dan metadata","Data Analyst — evaluasi setelah publikasi","AI Director — koordinasi dan pemeriksaan"];
-let pack={},current="Hook",saved=JSON.parse(localStorage.getItem("gjpacks2")||"[]");
-function choose(arr){return arr[Math.floor(Math.random()*arr.length)]}
-function makePack(){
+let pack={},tab="Executive Brief",archive=JSON.parse(localStorage.getItem("gjv3archive")||"[]");
+const roleNames=["AI Director — urutan kerja dan konsistensi","Trend Research — tema dan angle, verifikasi manual","Audience Analyst — target dan konteks","Strategist — struktur dan format","Scriptwriter — narasi per scene","Storyboard — komposisi dan visual scene","Voice Director — arahan pembacaan","Visual Prompt Designer — prompt visual per scene","Video Producer — kebutuhan produksi","Editor — ritme, transisi, audio","Copywriter — caption dan CTA","QC — pemeriksaan akhir"];
+function generate(){
  let b=document.getElementById("brief").value.trim();if(!b){alert("Isi brief terlebih dahulu.");return}
- let p=document.getElementById("platform").value,d=document.getElementById("duration").value,s=document.getElementById("style").value,f=document.getElementById("format").value,a=document.getElementById("audience").value;
- let topic=b.replace(/[.!?]+$/,"");
+ let platform=document.getElementById("platform").value,dur=+document.getElementById("duration").value,style=document.getElementById("style").value,vis=document.getElementById("visual").value,aud=document.getElementById("audience").value,msg=document.getElementById("message").value.trim()||"Ajak penonton menyampaikan pengalaman atau pendapat dengan sopan.";
+ let n=dur===30?4:dur===45?5:6, per=Math.floor(dur/n),topic=b.replace(/[.!?]+$/,"");
+ let scenes=[];
+ for(let i=0;i<n;i++){
+ let start=i*per,end=i===n-1?dur:(i+1)*per;
+ let stage=i===0?"HOOK":i===n-1?"PAYOFF / CTA":i===1?"SETUP":"DEVELOPMENT";
+ let beat=i===0?"Buka dengan pertanyaan, kontras, atau detail yang membuat penonton ingin tahu.":i===1?"Kenalkan situasi yang dekat dengan keseharian penonton.":i===n-1?"Tutup dengan kesimpulan sederhana dan CTA.":"Perlihatkan perkembangan situasi melalui aksi atau detail visual baru.";
+ scenes.push({stage,time:`${start}–${end} dtk`,beat,voice:i===0?`Hook: ${topic}.`:`Narasi scene ${i+1}: kembangkan ${topic} secara singkat dan natural.`,visualPrompt:`Vertical 9:16, ${vis}, scene ${i+1} for the topic "${topic}". ${beat} Clear focal subject, readable composition, no logos or copyrighted characters, coherent visual style.`,shot:`${i===0?"Close-up / establishing shot":i===n-1?"Closing shot":"Medium shot / detail cutaway"}; visual sesuai ${topic}; variasikan framing.`,edit:`${i===0?"Cut cepat pada awal": "Cut bersih"}; ${i===n-1?"beri hold singkat pada penutup":"potong sesuai beat"}; teks layar singkat; musik/ambience berlisensi atau original.`});
+ }
  pack={
- "Hook":choose(["Pernah nggak, "+topic+"?","Ada satu hal tentang "+topic+" yang sering luput…","Jangan buru-buru scroll—"+topic+" ternyata dekat banget dengan kita."]),
- "Konsep":`Topik: ${topic}\nPlatform: ${p} · Durasi: ${d}\nGaya: ${s} · Visual: ${f}\nTarget: ${a}\nPremis: Cerita pendek yang mengangkat situasi sehari-hari, mengundang rasa penasaran, lalu memberi sudut pandang atau pelajaran sederhana.`,
- "Skrip":`[0–3 dtk | HOOK]\n${choose(["Pernah mengalami hal ini?","Coba perhatikan kebiasaan kecil ini.","Ini terlihat sepele, tapi sering terjadi."])}\n\n[3–10 dtk | SETUP]\nGambarkan situasi yang terkait: ${topic}. Gunakan contoh sehari-hari yang mudah dikenali penonton.\n\n[10–22 dtk | MOMEN UTAMA]\nPerlihatkan satu kejadian lucu / menarik dengan detail konkret, perubahan ekspektasi, dan reaksi yang tidak berlebihan.\n\n[22–${d==="30 detik"?"27":d==="45 detik"?"40":"52"} dtk | POIN]\nTarik makna: kadang kita terlalu sibuk ${topic} hingga lupa melihat sisi sederhana dari situasi tersebut.\n\n[AKHIR | CTA]\nKalau pernah mengalami hal serupa, ceritakan versi kamu di komentar.`,
- "Storyboard":`1. Hook: teks besar di layar, visual simbolik sesuai topik.\n2. Setup: 2–3 shot benda, lokasi, atau aktivitas; gunakan close-up.\n3. Momen utama: perubahan visual atau cut cepat untuk punchline.\n4. Poin: shot lebih tenang, teks pesan singkat.\n5. CTA: layar akhir dengan pertanyaan.\n\nFormat: ${f}. Hindari menampilkan identitas orang tanpa izin.`,
- "Caption":`${topic}—hal kecil yang kadang bikin kita tertawa sekaligus berpikir. Kamu pernah mengalaminya?\n\n#ceritaseharihari #kontenindonesia #${p.replace(/\\s/g,"").toLowerCase()}`,
- "Judul":choose([`Hal kecil tentang ${topic}`,`${topic}: kok bisa begini?`,`Kita sering tidak sadar soal ${topic}`]),
- "CTA":"Pernah mengalami versi yang sama? Bagikan cerita kamu di komentar. Simpan video ini kalau pesannya terasa relevan.",
- "QC":`Checklist sebelum produksi:\n☐ Hook menarik dalam 3 detik pertama\n☐ Narasi sesuai durasi ${d}\n☐ Fakta atau klaim dicek manual\n☐ Visual dan audio memiliki izin penggunaan\n☐ Pesan tidak menyinggung atau merendahkan\n☐ Caption dan CTA jelas\n☐ Tonton ulang sebelum publikasi`
+ "Executive Brief":`TOPIK: ${topic}\nPLATFORM: ${platform} | DURASI: ${dur} detik\nGAYA: ${style} | FORMAT: ${vis}\nTARGET: ${aud}\nTUJUAN: Menyampaikan ide yang mudah dipahami dan diingat dalam video vertikal pendek.\nPESAN/CTA: ${msg}\n\nCatatan: draft template, perlu disunting dan diverifikasi.`,
+ "Hook & Title":`HOOK (draft): ${topic}—pernah melihat atau mengalami hal ini?\n\nALTERNATIF HOOK:\n1. Ada hal kecil yang sering luput ketika kita membahas ${topic}.\n2. Coba lihat ${topic} dari sisi yang berbeda.\n3. Ini mungkin terasa biasa, tetapi ceritanya menarik.\n\nJUDUL:\n1. Cerita kecil tentang ${topic}\n2. Kenapa hal ini terasa familiar?\n3. Sisi lain dari ${topic}`,
+ "Scene Script":scenes.map((s,i)=>`SCENE ${i+1} | ${s.stage} | ${s.time}\nVisual: ${s.beat}\nNarasi: ${s.voice}\nTeks layar: ${i===0?"Pernah mengalami ini?":i===n-1?msg:"Satu detail yang perlu diperhatikan…"}\n`).join("\n"),
+ "Storyboard":scenes.map((s,i)=>`SCENE ${i+1} (${s.time})\nShot: ${s.shot}\nBeat: ${s.beat}\nVisual prompt draft: ${s.visualPrompt}\n`).join("\n"),
+ "Voice Direction":`Bahasa: Indonesia conversational.\nTempo: ${dur===30?"cepat tetapi artikulasi jelas":"natural, gunakan variasi tempo"}.\nTone: ${style}.\nArahan: baca dengan ekspresi ringan; jeda sesudah hook dan sebelum poin utama; hindari klaim faktual yang belum diperiksa.\n\nNaskah sementara:\n${scenes.map(s=>s.voice).join("\n")}`,
+ "Editing Plan":scenes.map((s,i)=>`SCENE ${i+1} (${s.time})\n${s.edit}\nAudio: gunakan musik, efek, dan suara yang berizin.\n`).join("\n"),
+ "Visual Prompts":scenes.map((s,i)=>`SCENE ${i+1}\n${s.visualPrompt}\n`).join("\n"),
+ "Caption & CTA":`CAPTION:\n${topic}. Cerita sederhana, sudut pandang yang bisa membuat kita berpikir. ${msg}\n\nCTA:\n${msg}\n\nHASHTAG (pilih dan sesuaikan): #cerita #kontenindonesia #videopendek #reels`,
+ "QC Checklist":`☐ Hook jelas di awal\n☐ Durasi dan urutan scene sesuai\n☐ Narasi natural, tidak mengandung klaim tanpa verifikasi\n☐ Visual sesuai brief dan tidak menyesatkan\n☐ Hak penggunaan visual, audio, font, dan aset diperiksa\n☐ Caption dan CTA sesuai platform\n☐ Tidak menampilkan data pribadi atau orang tanpa izin\n☐ Subtitle diperiksa\n☐ Review akhir sebelum publikasi`
  };
- current="Hook";renderPack();document.getElementById("result").classList.remove("hidden");document.getElementById("result").scrollIntoView({behavior:"smooth"});
+ tab="Executive Brief";render();document.getElementById("packCard").classList.remove("hidden");document.getElementById("packCard").scrollIntoView({behavior:"smooth"});
 }
-function renderPack(){let keys=Object.keys(pack);document.getElementById("tabs").innerHTML=keys.map(k=>`<button class="${k===current?'active':''}" onclick="showTab('${k}')">${k}</button>`).join("");document.getElementById("panel").textContent=pack[current]||""}
-function showTab(k){current=k;renderPack()}
-function copyCurrent(){navigator.clipboard?.writeText(pack[current]||"").then(()=>alert("Bagian disalin."),()=>alert("Salin teks secara manual."))}
-function savePack(){saved.unshift({date:new Date().toLocaleString("id-ID"),brief:document.getElementById("brief").value,pack:{...pack}});localStorage.setItem("gjpacks2",JSON.stringify(saved));alert("Paket tersimpan di browser ini.");renderSaved()}
-function downloadPack(){let text=Object.entries(pack).map(([k,v])=>"## "+k+"\n"+v).join("\n\n");let blob=new Blob([text],{type:"text/plain"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="GJ_Content_Pack.txt";a.click();URL.revokeObjectURL(a.href)}
-function renderSaved(){document.getElementById("savedList").innerHTML=saved.length?saved.map((x,i)=>`<div class="card"><b>${x.brief}</b><p class="small">${x.date}</p><button onclick="openSaved(${i})">Buka paket</button> <button onclick="delSaved(${i})">Hapus</button></div>`).join(""):"<p>Belum ada paket tersimpan.</p>"}
-function openSaved(i){pack=saved[i].pack;current="Hook";renderPack();document.getElementById("result").classList.remove("hidden");nav("home",document.querySelector("footer button"))}
-function delSaved(i){saved.splice(i,1);localStorage.setItem("gjpacks2",JSON.stringify(saved));renderSaved()}
-function nav(id,btn){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll("footer button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");if(id==="saved")renderSaved()}
-document.getElementById("teamList").innerHTML=roles.map((r,i)=>`${i+1}. ${r}`).join("<br><br>");
-</script>
-</body></html>
+function render(){let ks=Object.keys(pack);document.getElementById("tabs").innerHTML=ks.map(k=>`<button class="${k===tab?'active':''}" onclick="setTab('${k}')">${k}</button>`).join("");document.getElementById("out").textContent=pack[tab]||""}
+function setTab(k){tab=k;render()}
+function copySection(){navigator.clipboard?.writeText(pack[tab]||"").then(()=>alert("Bagian disalin."),()=>alert("Salin teks manual."))}
+function save(){archive.unshift({date:new Date().toLocaleString("id-ID"),brief:document.getElementById("brief").value,pack:{...pack}});localStorage.setItem("gjv3archive",JSON.stringify(archive));alert("Paket tersimpan di browser ini.");renderArchive()}
+function download(){let txt=Object.entries(pack).map(([k,v])=>"## "+k+"\n"+v).join("\n\n");let blob=new Blob([txt],{type:"text/plain"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="GJ_Production_Pack_V3.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function renderArchive(){document.getElementById("list").innerHTML=archive.length?archive.map((x,i)=>`<div class="card"><b>${x.brief}</b><p class="small">${x.date}</p><button onclick="openPack(${i})">Buka</button> <button onclick="removePack(${i})">Hapus</button></div>`).join(""):"<p>Belum ada paket tersimpan.</p>"}
+function openPack(i){pack=archive[i].pack;tab=Object.keys(pack)[0];render();document.getElementById("packCard").classList.remove("hidden");nav("factory",document.querySelector("footer button"))}
+function removePack(i){archive.splice(i,1);localStorage.setItem("gjv3archive",JSON.stringify(archive));renderArchive()}
+function nav(id,btn){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll("footer button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");if(id==="archive")renderArchive()}
+document.getElementById("roles").innerHTML=roleNames.map((r,i)=>`${i+1}. ${r}`).join("<br><br>");
+</script></body></html>
