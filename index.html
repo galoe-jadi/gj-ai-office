@@ -1,87 +1,77 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GJ AI OFFICE V3 Production Engine</title>
+<title>GJ AI OFFICE V5 — Employee Workbench</title>
 <style>
-:root{--bg:#080d18;--panel:#101827;--line:#263247;--gold:#d6bd70;--txt:#eef2fa;--muted:#9ca8bc}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px system-ui,Arial}
-header{position:sticky;top:0;background:#090e19;border-bottom:1px solid var(--line);padding:15px;z-index:4}.brand{display:flex;gap:12px;align-items:center}.logo{border:1px solid var(--gold);border-radius:17px;padding:14px;color:var(--gold);font-weight:800}.brand h1{font-size:20px;margin:0}.brand p{margin:3px 0;color:var(--muted)}
-main{max-width:900px;margin:auto;padding:18px 14px 100px}.eyebrow{letter-spacing:3px;color:var(--gold);font-size:12px;font-weight:800}h2{font-size:29px;margin:5px 0}p{color:var(--muted);line-height:1.5}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0}
-label{display:block;margin:12px 0 6px;font-weight:700}input,select,textarea{width:100%;background:#080f1b;border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px;font:inherit}textarea{min-height:85px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}button{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#182438;color:var(--txt);font-weight:700}button.primary{background:var(--gold);color:#111521;border-color:var(--gold)}button:active{transform:scale(.98)}
-.tabs{display:flex;overflow:auto;gap:7px;margin:14px 0}.tabs button{white-space:nowrap}.tabs button.active{color:var(--gold);border-color:var(--gold)}
-.output{white-space:pre-wrap;line-height:1.55}.hidden{display:none}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:5px 8px}.small{font-size:12px}
-footer{position:fixed;bottom:0;left:0;right:0;background:#090e19;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px;z-index:4}footer button{background:none;border:0;color:var(--muted);font-size:12px}footer button.active{color:var(--gold)}
-@media(max-width:600px){.row{grid-template-columns:1fr}}
-</style></head>
-<body>
-<header><div class="brand"><div class="logo">GJ</div><div><h1>GJ AI OFFICE</h1><p>V4 · Workflow Engine · Offline Template</p></div></div></header>
+:root{--bg:#080d18;--panel:#101827;--line:#263247;--gold:#d6bd70;--txt:#eef2fa;--muted:#9ca8bc;--green:#55c69a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px system-ui,Arial}header{position:sticky;top:0;background:#090e19;border-bottom:1px solid var(--line);padding:14px;z-index:5}.brand{display:flex;gap:12px;align-items:center}.logo{border:1px solid var(--gold);border-radius:17px;padding:14px;color:var(--gold);font-weight:800}.brand h1{font-size:20px;margin:0}.brand p{margin:3px 0;color:var(--muted)}main{max-width:900px;margin:auto;padding:16px 14px 110px}.eyebrow{letter-spacing:3px;color:var(--gold);font-size:12px;font-weight:800}h2{font-size:27px;margin:5px 0}p{color:var(--muted);line-height:1.5}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}label{display:block;margin:12px 0 6px;font-weight:700}input,select,textarea{width:100%;background:#080f1b;border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px;font:inherit}textarea{min-height:95px}button{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#182438;color:var(--txt);font-weight:700;cursor:pointer}button.primary{background:var(--gold);color:#111521;border-color:var(--gold)}button:active{transform:scale(.98)}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tag{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:5px 8px;margin:2px}.output{white-space:pre-wrap;line-height:1.55}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.employee{border-left:3px solid var(--gold)}.status{color:var(--green)}.hidden{display:none}footer{position:fixed;bottom:0;left:0;right:0;background:#090e19;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px;z-index:5}footer button{background:none;border:0;color:var(--muted);font-size:12px}footer button.active{color:var(--gold)}@media(max-width:600px){.row{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="brand"><div class="logo">GJ</div><div><h1>GJ AI OFFICE</h1><p>V5 · Employee Workbench · Offline Template</p></div></div></header>
 <main>
-<section id="factory"><div class="eyebrow">PRODUCTION OPERATIONS</div><h2>Production Engine</h2><p>Brief diolah menjadi paket kerja per-scene. Draft dibuat dari template lokal, bukan AI generatif, bukan riset otomatis.</p>
-<div class="card"><span class="tag">Local template</span> <span class="tag">No API key</span> <span class="tag">Save / export</span>
-<label>Brief / topik</label><textarea id="brief" placeholder="Tuliskan ide, tema, atau pesan video"></textarea>
+<section id="factory"><div class="eyebrow">PROJECT BRIEF</div><h2>Employee Workbench</h2><p>Masukkan brief. Jalankan pekerjaan tiap karyawan untuk membuat draft kerja yang dapat diperiksa dan disunting. Versi ini menggunakan template lokal, bukan AI generatif atau riset otomatis.</p>
+<div class="card"><span class="tag">Template offline</span><span class="tag">Tanpa API key</span><span class="tag">Simpan di browser</span>
+<label>Brief / topik proyek</label><textarea id="brief" placeholder="Contoh: video humor 30 detik tentang kebiasaan orang Indonesia saat tanggal tua, tanpa wajah, ada pesan ringan"></textarea>
 <div class="row"><div><label>Platform</label><select id="platform"><option>TikTok</option><option>Instagram Reels</option><option>YouTube Shorts</option><option>Facebook Reels</option></select></div><div><label>Durasi</label><select id="duration"><option value="30">30 detik</option><option value="45">45 detik</option><option value="60">60 detik</option></select></div></div>
-<div class="row"><div><label>Gaya</label><select id="style"><option>Humor + pesan moral</option><option>Edukatif ringan</option><option>Storytelling</option><option>Inspiratif</option><option>Fakta menarik</option></select></div><div><label>Format visual</label><select id="visual"><option>Faceless — objek dan lingkungan</option><option>Animasi / ilustrasi</option><option>Presenter / narator</option><option>Footage suasana</option></select></div></div>
-<label>Target penonton</label><input id="audience" value="Penonton umum Indonesia">
-<label>Pesan / CTA khusus (opsional)</label><input id="message" placeholder="Misalnya: ajak penonton berbagi pengalaman">
-<button class="primary" style="width:100%;margin-top:15px" onclick="generate()">Buat Paket Produksi</button></div>
-<div id="packCard" class="card hidden"><div class="eyebrow">PRODUCTION PACK</div><div class="tabs" id="tabs"></div><div class="output" id="out"></div><div class="actions"><button onclick="copySection()">Salin bagian</button><button onclick="save()">Simpan paket</button><button onclick="download()">Unduh TXT</button></div></div>
+<div class="row"><div><label>Gaya</label><select id="style"><option>Humor + pesan ringan</option><option>Edukatif</option><option>Storytelling</option><option>Inspiratif</option><option>Fakta menarik</option></select></div><div><label>Format visual</label><select id="visual"><option>Faceless — objek dan lingkungan</option><option>Animasi / ilustrasi</option><option>Footage suasana</option><option>Presenter / narator</option></select></div></div>
+<label>Target penonton</label><input id="audience" value="Penonton umum Indonesia"><label>CTA / pesan khusus</label><input id="cta" placeholder="Opsional">
+<button class="primary" onclick="initializeProject()" style="width:100%;margin-top:14px">Mulai / Perbarui Proyek</button></div>
+<div id="employees"></div><div id="outputCard" class="card hidden"><div class="eyebrow">HASIL KERJA</div><h2 id="outputTitle"></h2><div id="output" class="output"></div><div class="actions"><button onclick="copyOutput()">Salin hasil</button><button onclick="saveResult()">Simpan hasil</button><button onclick="downloadResult()">Unduh TXT</button></div></div>
 </section>
-<section id="archive" class="hidden"><div class="eyebrow">ARCHIVE</div><h2>Paket tersimpan</h2><div id="list"></div></section>
-<section id="workflow" class="hidden"><div class="eyebrow">DEPARTMENT WORKFLOW</div><h2>Workflow Engine</h2><p>Workflow membagi paket produksi menjadi tahap kerja. Status tugas ditandai secara manual; ini bukan agen AI otomatis.</p><div class="card"><label>Brief proyek aktif</label><textarea id="workflowBrief" placeholder="Masukkan brief proyek untuk membuat daftar tugas"></textarea><button class="primary" onclick="buildWorkflow()" style="width:100%;margin-top:12px">Susun Alur Kerja</button></div><div id="workflowTasks"></div></section>
-</main><footer><button class="active" onclick="nav('factory',this)">⌂<br>Factory</button><button onclick="nav('archive',this)">▤<br>Archive</button><button onclick="nav('workflow',this)">♙<br>Workflow</button></footer>
+<section id="archive" class="hidden"><div class="eyebrow">ARCHIVE</div><h2>Hasil tersimpan</h2><div id="archiveList"></div></section>
+<section id="about" class="hidden"><div class="eyebrow">SYSTEM NOTES</div><h2>Catatan V5</h2><div class="card"><p>V5 menyediakan tombol kerja per-role dan draft berbasis template yang mengolah brief. Ini belum menjalankan AI otonom, belum mencari tren internet, dan data tersimpan lokal pada browser/perangkat.</p><p>Untuk hasil lebih baik, gunakan output sebagai draft, verifikasi informasi, lalu sunting sebelum publikasi.</p><button onclick="exportAll()">Ekspor semua data proyek</button> <button onclick="clearData()">Hapus data lokal</button></div></section>
+</main><footer><button class="active" onclick="nav('factory',this)">⌂<br>Factory</button><button onclick="nav('archive',this)">▤<br>Archive</button><button onclick="nav('about',this)">ⓘ<br>Info</button></footer>
 <script>
-let pack={},tab="Executive Brief",archive=JSON.parse(localStorage.getItem("gjv3archive")||"[]"),wf=JSON.parse(localStorage.getItem("gjv4workflow")||"[]");
-const roleNames=["AI Director — urutan kerja dan konsistensi","Trend Research — tema dan angle, verifikasi manual","Audience Analyst — target dan konteks","Strategist — struktur dan format","Scriptwriter — narasi per scene","Storyboard — komposisi dan visual scene","Voice Director — arahan pembacaan","Visual Prompt Designer — prompt visual per scene","Video Producer — kebutuhan produksi","Editor — ritme, transisi, audio","Copywriter — caption dan CTA","QC — pemeriksaan akhir"];
-function generate(){
- let b=document.getElementById("brief").value.trim();if(!b){alert("Isi brief terlebih dahulu.");return}
- let platform=document.getElementById("platform").value,dur=+document.getElementById("duration").value,style=document.getElementById("style").value,vis=document.getElementById("visual").value,aud=document.getElementById("audience").value,msg=document.getElementById("message").value.trim()||"Ajak penonton menyampaikan pengalaman atau pendapat dengan sopan.";
- let n=dur===30?4:dur===45?5:6, per=Math.floor(dur/n),topic=b.replace(/[.!?]+$/,"");
- let scenes=[];
- for(let i=0;i<n;i++){
- let start=i*per,end=i===n-1?dur:(i+1)*per;
- let stage=i===0?"HOOK":i===n-1?"PAYOFF / CTA":i===1?"SETUP":"DEVELOPMENT";
- let beat=i===0?"Buka dengan pertanyaan, kontras, atau detail yang membuat penonton ingin tahu.":i===1?"Kenalkan situasi yang dekat dengan keseharian penonton.":i===n-1?"Tutup dengan kesimpulan sederhana dan CTA.":"Perlihatkan perkembangan situasi melalui aksi atau detail visual baru.";
- scenes.push({stage,time:`${start}–${end} dtk`,beat,voice:i===0?`Hook: ${topic}.`:`Narasi scene ${i+1}: kembangkan ${topic} secara singkat dan natural.`,visualPrompt:`Vertical 9:16, ${vis}, scene ${i+1} for the topic "${topic}". ${beat} Clear focal subject, readable composition, no logos or copyrighted characters, coherent visual style.`,shot:`${i===0?"Close-up / establishing shot":i===n-1?"Closing shot":"Medium shot / detail cutaway"}; visual sesuai ${topic}; variasikan framing.`,edit:`${i===0?"Cut cepat pada awal": "Cut bersih"}; ${i===n-1?"beri hold singkat pada penutup":"potong sesuai beat"}; teks layar singkat; musik/ambience berlisensi atau original.`});
- }
- pack={
- "Executive Brief":`TOPIK: ${topic}\nPLATFORM: ${platform} | DURASI: ${dur} detik\nGAYA: ${style} | FORMAT: ${vis}\nTARGET: ${aud}\nTUJUAN: Menyampaikan ide yang mudah dipahami dan diingat dalam video vertikal pendek.\nPESAN/CTA: ${msg}\n\nCatatan: draft template, perlu disunting dan diverifikasi.`,
- "Hook & Title":`HOOK (draft): ${topic}—pernah melihat atau mengalami hal ini?\n\nALTERNATIF HOOK:\n1. Ada hal kecil yang sering luput ketika kita membahas ${topic}.\n2. Coba lihat ${topic} dari sisi yang berbeda.\n3. Ini mungkin terasa biasa, tetapi ceritanya menarik.\n\nJUDUL:\n1. Cerita kecil tentang ${topic}\n2. Kenapa hal ini terasa familiar?\n3. Sisi lain dari ${topic}`,
- "Scene Script":scenes.map((s,i)=>`SCENE ${i+1} | ${s.stage} | ${s.time}\nVisual: ${s.beat}\nNarasi: ${s.voice}\nTeks layar: ${i===0?"Pernah mengalami ini?":i===n-1?msg:"Satu detail yang perlu diperhatikan…"}\n`).join("\n"),
- "Storyboard":scenes.map((s,i)=>`SCENE ${i+1} (${s.time})\nShot: ${s.shot}\nBeat: ${s.beat}\nVisual prompt draft: ${s.visualPrompt}\n`).join("\n"),
- "Voice Direction":`Bahasa: Indonesia conversational.\nTempo: ${dur===30?"cepat tetapi artikulasi jelas":"natural, gunakan variasi tempo"}.\nTone: ${style}.\nArahan: baca dengan ekspresi ringan; jeda sesudah hook dan sebelum poin utama; hindari klaim faktual yang belum diperiksa.\n\nNaskah sementara:\n${scenes.map(s=>s.voice).join("\n")}`,
- "Editing Plan":scenes.map((s,i)=>`SCENE ${i+1} (${s.time})\n${s.edit}\nAudio: gunakan musik, efek, dan suara yang berizin.\n`).join("\n"),
- "Visual Prompts":scenes.map((s,i)=>`SCENE ${i+1}\n${s.visualPrompt}\n`).join("\n"),
- "Caption & CTA":`CAPTION:\n${topic}. Cerita sederhana, sudut pandang yang bisa membuat kita berpikir. ${msg}\n\nCTA:\n${msg}\n\nHASHTAG (pilih dan sesuaikan): #cerita #kontenindonesia #videopendek #reels`,
- "QC Checklist":`☐ Hook jelas di awal\n☐ Durasi dan urutan scene sesuai\n☐ Narasi natural, tidak mengandung klaim tanpa verifikasi\n☐ Visual sesuai brief dan tidak menyesatkan\n☐ Hak penggunaan visual, audio, font, dan aset diperiksa\n☐ Caption dan CTA sesuai platform\n☐ Tidak menampilkan data pribadi atau orang tanpa izin\n☐ Subtitle diperiksa\n☐ Review akhir sebelum publikasi`
- };
- tab="Executive Brief";render();document.getElementById("packCard").classList.remove("hidden");document.getElementById("packCard").scrollIntoView({behavior:"smooth"});
-}
-function render(){let ks=Object.keys(pack);document.getElementById("tabs").innerHTML=ks.map(k=>`<button class="${k===tab?'active':''}" onclick="setTab('${k}')">${k}</button>`).join("");document.getElementById("out").textContent=pack[tab]||""}
-function setTab(k){tab=k;render()}
-function copySection(){navigator.clipboard?.writeText(pack[tab]||"").then(()=>alert("Bagian disalin."),()=>alert("Salin teks manual."))}
-function save(){archive.unshift({date:new Date().toLocaleString("id-ID"),brief:document.getElementById("brief").value,pack:{...pack}});localStorage.setItem("gjv3archive",JSON.stringify(archive));alert("Paket tersimpan di browser ini.");renderArchive()}
-function download(){let txt=Object.entries(pack).map(([k,v])=>"## "+k+"\n"+v).join("\n\n");let blob=new Blob([txt],{type:"text/plain"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="GJ_Production_Pack_V4.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-function renderArchive(){document.getElementById("list").innerHTML=archive.length?archive.map((x,i)=>`<div class="card"><b>${x.brief}</b><p class="small">${x.date}</p><button onclick="openPack(${i})">Buka</button> <button onclick="removePack(${i})">Hapus</button></div>`).join(""):"<p>Belum ada paket tersimpan.</p>"}
-function openPack(i){pack=archive[i].pack;tab=Object.keys(pack)[0];render();document.getElementById("packCard").classList.remove("hidden");nav("factory",document.querySelector("footer button"))}
-function removePack(i){archive.splice(i,1);localStorage.setItem("gjv3archive",JSON.stringify(archive));renderArchive()}
-function nav(id,btn){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll("footer button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");if(id==="archive")renderArchive();if(id==="workflow")renderWorkflow()}
-const workflowRoles=[
- {name:"AI Director",task:"Tetapkan tujuan, angle, batasan, dan kriteria keberhasilan."},
- {name:"Trend Researcher",task:"Cari referensi dan tren relevan; verifikasi sumber secara manual."},
- {name:"Market Analyst",task:"Tentukan audiens, konteks, dan asumsi yang perlu diuji."},
- {name:"Content Strategist",task:"Susun format, pesan inti, dan struktur cerita."},
- {name:"Scriptwriter",task:"Tulis narasi dan dialog per scene."},
- {name:"Storyboard Artist",task:"Rencanakan visual, framing, dan urutan scene."},
- {name:"Visual Prompt Designer",task:"Susun prompt visual konsisten untuk tiap scene."},
- {name:"Voice Director",task:"Tentukan tempo, tone, jeda, dan artikulasi."},
- {name:"Video Producer",task:"Susun daftar aset, kebutuhan produksi, dan jadwal."},
- {name:"Video Editor",task:"Rancang ritme, transisi, subtitle, dan audio."},
- {name:"Social Media Manager",task:"Siapkan caption, CTA, dan jadwal publikasi."},
- {name:"Quality Control",task:"Periksa fakta, hak aset, privasi, subtitle, dan kelayakan publikasi."}
+const roles=[
+["AI Director","Tetapkan tujuan, angle, batasan dan kriteria keberhasilan."],
+["Trend Researcher","Susun kata kunci, pola tren yang perlu diteliti, dan checklist verifikasi manual."],
+["Market Analyst","Petakan audiens, konteks, kebutuhan dan asumsi."],
+["Content Strategist","Tentukan pesan utama, struktur, format dan strategi."],
+["Scriptwriter","Buat naskah narasi per scene."],
+["Storyboard Artist","Susun visual dan framing per scene."],
+["Visual Prompt Designer","Susun prompt visual konsisten per scene."],
+["Voice Director","Tentukan gaya baca, tempo, jeda dan tone."],
+["Video Producer","Buat daftar aset, alat dan rencana produksi."],
+["Video Editor","Susun rencana editing, subtitle dan audio."],
+["Social Media Manager","Siapkan strategi posting dan distribusi."],
+["Copywriter","Buat caption, CTA dan hashtag."],
+["Quality Control","Periksa kualitas, fakta, privasi dan hak penggunaan aset."],
+["Data Analyst","Rancang evaluasi dan interpretasi metrik setelah publikasi."]
 ];
-function buildWorkflow(){let b=document.getElementById("workflowBrief").value.trim();if(!b){alert("Masukkan brief proyek terlebih dahulu.");return;}wf=workflowRoles.map((r,i)=>({name:r.name,task:r.task,brief:b,status:"Pending",index:i}));localStorage.setItem("gjv4workflow",JSON.stringify(wf));renderWorkflow();}
-function renderWorkflow(){let el=document.getElementById("workflowTasks");if(!wf.length){el.innerHTML="<p>Belum ada alur kerja. Masukkan brief lalu susun alur kerja.</p>";return;}el.innerHTML=`<div class="card"><b>Proyek:</b><p>${wf[0].brief}</p><p>${wf.filter(x=>x.status==='Completed').length} / ${wf.length} tahap selesai</p><button onclick="clearWorkflow()">Reset alur</button></div>`+wf.map((x,i)=>`<div class="card"><span class="tag">${x.status}</span><h3>${i+1}. ${x.name}</h3><p>${x.task}</p><button onclick="toggleWorkflow(${i})">${x.status==='Completed'?'Tandai Pending':'Tandai Completed'}</button></div>`).join("");}
-function toggleWorkflow(i){wf[i].status=wf[i].status==='Completed'?'Pending':'Completed';localStorage.setItem("gjv4workflow",JSON.stringify(wf));renderWorkflow();}
-function clearWorkflow(){if(confirm("Hapus alur kerja ini?")){wf=[];localStorage.setItem("gjv4workflow",JSON.stringify(wf));renderWorkflow();}}
-renderWorkflow();
+let project=null,results={},archives=JSON.parse(localStorage.getItem("gjv5archive")||"[]"),currentRole="";
+function initializeProject(){let b=document.getElementById("brief").value.trim();if(!b){alert("Masukkan brief proyek.");return}project={brief:b,platform:document.getElementById("platform").value,duration:+document.getElementById("duration").value,style:document.getElementById("style").value,visual:document.getElementById("visual").value,audience:document.getElementById("audience").value,cta:document.getElementById("cta").value.trim()||"Ajak penonton berbagi komentar secara sopan."};results={};localStorage.setItem("gjv5project",JSON.stringify(project));renderEmployees();alert("Brief disimpan. Jalankan tiap karyawan dengan tombolnya.");}
+function sceneCount(){return project.duration===30?4:project.duration===45?5:6}
+function sceneTime(i){let n=sceneCount(),p=Math.floor(project.duration/n);return `${i*p}–${i===n-1?project.duration:(i+1)*p} detik`}
+function resultFor(i){let b=project.brief,topic=b.replace(/[.!?]+$/,""),n=sceneCount(),p=project.platform,d=project.duration,s=project.style,v=project.visual,a=project.audience,cta=project.cta;
+switch(i){
+case 0:return `ARAHAN DIREKTOR\nTujuan: buat video pendek yang mudah dipahami, menarik dan dapat diingat.\nBrief: ${b}\nPlatform: ${p} | Durasi: ${d} detik\nGaya: ${s} | Visual: ${v}\nAudiens: ${a}\nKriteria: hook awal kuat; isi koheren; penutup jelas; verifikasi klaim; gunakan aset yang berizin.\nCTA: ${cta}`;
+case 1:return `RISET TREND — RENCANA, BUKAN HASIL RISET LIVE\nTopik: ${topic}\nKata kunci pencarian: ${topic}; video pendek ${topic}; humor keseharian; cerita relatable.\nCari manual di platform: ${p}, YouTube, Instagram.\nChecklist: ☐ catat 3-5 contoh relevan ☐ bandingkan hook ☐ cek tanggal ☐ hindari menyalin ☐ simpan sumber.\nPola untuk diuji: relatable, kontras, pertanyaan, twist.\nCatatan: template ini tidak mengakses tren aktual.`;
+case 2:return `ANALISIS AUDIENS\nTarget: ${a}\nKonteks: tema ${topic} disajikan dalam video ${d} detik.\nKebutuhan: mudah dipahami, menghibur atau memberi wawasan singkat.\nAsumsi untuk diuji: hook 3 detik membantu retensi; visual jelas mendukung cerita; CTA sederhana dapat memicu komentar.\nBukan data survei aktual.`;
+case 3:return `STRATEGI KONTEN\nPesan utama: ${topic}\nFormat: ${v} | Platform: ${p} | Durasi: ${d} detik\nStruktur: 1) hook 2) setup 3) perkembangan 4) payoff 5) CTA.\nGaya: ${s}\nAudiens: ${a}\nCTA: ${cta}`;
+case 4:return `NASKAH DRAFT\n${Array.from({length:n},(_,q)=>`SCENE ${q+1} (${sceneTime(q)})\n${q===0?`HOOK: Pernah terpikir tentang ${topic}?`:q===n-1?`PENUTUP: ${cta}`:`Narasi: Kembangkan ${topic} dengan satu detail konkret dan bahasa percakapan.`}\n`).join("\n")}\nCatatan: naskah template perlu disunting agar spesifik dan natural.`;
+case 5:return `STORYBOARD\n${Array.from({length:n},(_,q)=>`Scene ${q+1} (${sceneTime(q)}): ${q===0?"establishing shot yang langsung menarik":q===n-1?"visual penutup yang menguatkan CTA":"detail objek/lingkungan yang menggambarkan satu beat cerita"}.\nFraming: ${q===0?"close-up atau establishing": "detail cutaway / medium shot"}.\n`).join("\n")}`;
+case 6:return `PROMPT VISUAL DRAFT\n${Array.from({length:n},(_,q)=>`Scene ${q+1}: Vertical 9:16, ${v}, visual untuk tema "${topic}", ${q===0?"opening visual with a clear focal point":q===n-1?"closing visual reinforcing the message":"one coherent narrative beat"}, clean composition, consistent style, no logos, no copyrighted characters.\n`).join("\n")}\nPeriksa visual sebelum digunakan.`;
+case 7:return `ARAHAN VOICE\nBahasa: Indonesia percakapan.\nTone: ${s}; ekspresif tapi natural.\nTempo: jelas, variasikan tempo, beri jeda setelah hook dan sebelum penutup.\nArtikulasi: tidak terlalu cepat; hindari membaca seperti iklan kaku.\n`;
+case 8:return `RENCANA PRODUKSI\nFormat: ${v} | ${p} | ${d} detik\nAset: ${n} visual scene; narasi; subtitle; audio latar berizin.\nChecklist: ☐ kumpulkan visual ☐ rekam/generate narasi ☐ siapkan subtitle ☐ cek format 9:16 ☐ backup hasil.\n`;
+case 9:return `EDITING PLAN\n${Array.from({length:n},(_,q)=>`Scene ${q+1} (${sceneTime(q)}): ${q===0?"mulai langsung, hindari intro": "cut bersih mengikuti beat"}, subtitle singkat, transisi sederhana.\n`).join("\n")}\nAudio: musik/efek yang berizin; seimbangkan dengan suara.\nQC: periksa ritme, subtitle, ukuran teks, dan framing 9:16.`;
+case 10:return `DISTRIBUSI\nPlatform utama: ${p}\nKonten turunan: adaptasi rasio/teks untuk platform lain jika sesuai.\nCaption: gunakan hasil Copywriter setelah dibuat.\nJadwal: pilih waktu berdasarkan data akun, bukan asumsi universal.\nChecklist: ☐ cover ☐ caption ☐ subtitle ☐ publikasi ☐ catat metrik.`;
+case 11:return `CAPTION DRAFT\n${topic} — cerita singkat dengan sudut pandang yang dekat dengan keseharian.\n${cta}\n\nHASHTAG IDE (sesuaikan): #ceritaseharihari #kontenindonesia #videopendek #reels #shorts`;
+case 12:return `QC CHECKLIST\n☐ Hook jelas\n☐ Cerita sesuai brief\n☐ Fakta sudah diverifikasi\n☐ Tidak menyesatkan\n☐ Aset/audio memiliki izin\n☐ Privasi dan izin orang diperiksa\n☐ Subtitle diperiksa\n☐ CTA dan caption sesuai\n☐ Review final sebelum publikasi`;
+case 13:return `DASHBOARD ANALISIS — RENCANA\nCatat setelah publikasi:\nViews: ____\nAverage watch time/retention: ____\nKomentar: ____\nShares: ____\nSaves: ____\nFollows: ____\n\nInterpretasi: bandingkan video dengan konten akun sendiri; jangan menyimpulkan hanya dari satu posting. Jika retensi rendah, uji hook dan pacing; jika interaksi tinggi, pelajari topik/CTA.`;
+}}
+function renderEmployees(){let el=document.getElementById("employees");if(!project){el.innerHTML="";return}el.innerHTML=`<div class="card"><div class="eyebrow">TEAM OPERATIONS</div><h2>Daftar Karyawan</h2><p>Output dapat dibuat satu per satu. Status Completed hanya setelah Anda memeriksa hasil.</p><div class="row"><button class="primary" onclick="runAll()">Jalankan semua draft</button><button onclick="downloadAll()">Unduh paket kerja</button></div><p id="progress"></p></div>`+roles.map((r,i)=>`<div class="card employee"><span class="tag">${results[i]?"Draft dibuat":"Belum dijalankan"}</span><h3>${i+1}. ${r[0]}</h3><p>${r[1]}</p><button class="primary" onclick="runRole(${i})">Jalankan ${r[0]}</button>${results[i]?` <button onclick="showResult(${i})">Lihat hasil</button>`:""}</div>`).join("");updateProgress();}
+function runRole(i){if(!project){alert("Isi brief dan tekan Mulai / Perbarui Proyek.");return}results[i]=resultFor(i);localStorage.setItem("gjv5results",JSON.stringify(results));renderEmployees();showResult(i)}
+function runAll(){if(!project){alert("Isi brief terlebih dahulu.");return}roles.forEach((r,i)=>results[i]=resultFor(i));localStorage.setItem("gjv5results",JSON.stringify(results));renderEmployees();showResult(0);alert("Semua draft template dibuat. Periksa dan sunting setiap hasil.");}
+function updateProgress(){let e=document.getElementById("progress");if(e)e.textContent=`${Object.keys(results).length} / ${roles.length} draft dibuat.`}
+function showResult(i){currentRole=roles[i][0];document.getElementById("outputTitle").textContent=currentRole;document.getElementById("output").textContent=results[i]||resultFor(i);document.getElementById("outputCard").classList.remove("hidden");document.getElementById("outputCard").scrollIntoView({behavior:"smooth"});}
+function copyOutput(){navigator.clipboard?.writeText(document.getElementById("output").textContent).then(()=>alert("Hasil disalin."),()=>alert("Clipboard tidak tersedia; salin teks secara manual."))}
+function saveResult(){archives.unshift({date:new Date().toLocaleString("id-ID"),role:currentRole,brief:project?.brief,result:document.getElementById("output").textContent});localStorage.setItem("gjv5archive",JSON.stringify(archives));alert("Hasil disimpan di browser.");}
+function downloadResult(){downloadText(currentRole.replaceAll(" ","_")+".txt",document.getElementById("output").textContent)}
+function downloadAll(){downloadText("GJ_AI_OFFICE_V5_Paket.txt",roles.map((r,i)=>`=== ${r[0]} ===\n${results[i]||"Belum dijalankan"}\n`).join("\n"))}
+function downloadText(name,text){let a=document.createElement("a"),blob=new Blob([text],{type:"text/plain"});a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)}
+function renderArchive(){document.getElementById("archiveList").innerHTML=archives.length?archives.map((x,i)=>`<div class="card"><b>${x.role}</b><p>${x.brief||""}</p><span class="tag">${x.date}</span><div class="output">${escapeHTML(x.result)}</div><button onclick="removeArchive(${i})">Hapus</button></div>`).join(""):"<p>Belum ada hasil tersimpan.</p>"}
+function escapeHTML(s){return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")}
+function removeArchive(i){archives.splice(i,1);localStorage.setItem("gjv5archive",JSON.stringify(archives));renderArchive()}
+function exportAll(){downloadText("GJ_AI_OFFICE_V5_DATA.json",JSON.stringify({project,results,archives},null,2))}
+function clearData(){if(confirm("Hapus proyek, hasil, dan arsip dari browser ini?")){localStorage.removeItem("gjv5project");localStorage.removeItem("gjv5results");localStorage.removeItem("gjv5archive");project=null;results={};archives=[];renderEmployees();alert("Data lokal dihapus.")}}
+function nav(id,btn){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll("footer button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");if(id==="archive")renderArchive()}
+project=JSON.parse(localStorage.getItem("gjv5project")||"null");results=JSON.parse(localStorage.getItem("gjv5results")||"{}");if(project){document.getElementById("brief").value=project.brief;document.getElementById("platform").value=project.platform;document.getElementById("duration").value=project.duration;document.getElementById("style").value=project.style;document.getElementById("visual").value=project.visual;document.getElementById("audience").value=project.audience;document.getElementById("cta").value=project.cta;renderEmployees()}
 </script></body></html>
